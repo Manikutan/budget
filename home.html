@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://imgs.search.brave.com/gc7HKmdo2i9HMLiH31zInGZOUC54CWQNLABw_0ACMIk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly91cy4x/MjNyZi5jb20vNDUw/d20vZG9va2R1aS9k/b29rZHVpMjMwMS9k/b29rZHVpMjMwMTAw/NzgxLzE5NzQ0Nzcz/NC1idXNpbmVzc21h/bi11c2luZy1hLWNh/bGN1bGF0b3ItdG8t/Y2FsY3VsYXRlLW51/bWJlcnMtb24tYS1j/b21wYW55LXMtZmlu/YW5jaWFsLWRvY3Vt/ZW50cy1oZS1pcy5q/cGc_dmVyPTY">
+
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+        <div class="mx-auto">
+            <a class="navbar-brand fw-bold text-warning text-center" href="#">
+                <i class="fas fa-calculator me-2"></i>Budget Calculator
+            </a>
+        </div>
+
+
+        <div class="ms-auto p-4">
+            <button class="btn btn-danger" onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="text-start">
+        <h1 class="text-dark p-5" id="head1">Welcome</h1>
+    </div>
+
+
+    <div class="row g-3 m-3">
+        <div class="col-4">
+            <div class="card bg-success text-white shadow" style="height: 10rem; border-radius: 1rem;">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h5 class="card-title text-center fw-bold">Total Income</h5>
+                    <h3 class="card-subtitle text-center mt-2">
+                        &#8377;<span id="totalIncome">0</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card bg-danger text-white shadow" style="height: 10rem; border-radius: 1rem;">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h5 class="card-title text-center fw-bold">Total Expense</h5>
+                    <h3 class="card-subtitle text-center mt-2">
+                        &#8377;<span id="totalExpense">0</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="card bg-warning text-dark shadow" style="height: 10rem; border-radius: 1rem;">
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h5 class="card-title text-center fw-bold">Balance</h5>
+                    <h3 class="card-subtitle text-center mt-2">
+                        &#8377;<span id="balance">0</span>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <br>
+    <hr>
+    <div class="container my-5">
+        <div class="row g-4">
+            <!-- Add Income Card -->
+            <div class="col-md-6">
+                <div class="card shadow p-4">
+                    <h4 class="card-title text-center mb-4">Add Income</h4>
+                    <div class="mb-3">
+                        <label for="inc" class="form-label">Income Type</label>
+                        <input type="text" id="inc" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="incamt" class="form-label">Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+                            <input type="number" id="incamt" class="form-control" min="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="button" class="btn btn-outline-success btn-lg" onclick="addinc()">Add
+                            Income</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Expense Card -->
+            <div class="col-md-6">
+                <div class="card shadow p-4">
+                    <h4 class="card-title text-center mb-4">Add Expense</h4>
+                    <div class="mb-3">
+                        <label for="exp" class="form-label">Expense Type</label>
+                        <input type="text" id="exp" class="form-control">
+                    </div>
+                    <div class="mb-3">
+                        <label for="expamt" class="form-label">Amount</label>
+                        <div class="input-group">
+                            <span class="input-group-text">&#8377;</span>
+                            <input type="number" id="expamt" class="form-control" min="0" step="0.01">
+                        </div>
+                    </div>
+                    <div class="d-grid mb-3">
+                        <button type="button" class="btn btn-outline-danger btn-lg" onclick="addexp()">Add
+                            Expense</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+    <div class="text-center">
+        <button class="btn btn-danger" onclick="clearall()">Clear All</button>
+    </div><br>
+    <hr>
+    <h1 style="color: orange; text-align: center; text-decoration: underline;"><i class="fas fa-wallet me-2"></i>Income
+        And Expense Details</h1>
+    <hr>
+    <div class="row my-5">
+        <div class="col-6">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center">
+                    <thead class="table-success">
+                        <tr>
+                            <th scope="col">Income Type</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Balance</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incomedetails">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-6">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle text-center">
+                    <thead class="table-success">
+                        <tr>
+                            <th scope="col">Exp Type</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Balance</th>
+                            <th scope="col">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="expensedetails">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script>
+
+        username = localStorage.getItem('UserName')
+
+        function updateGreeting() {
+            let now = new Date();
+            let hours = now.getHours();
+            let greeting = "";
+
+            if (hours < 12) {
+                greeting = "Good Morning";
+            } else if (hours < 17) {
+                greeting = "Good Afternoon";
+            } else {
+                greeting = "Good Evening";
+            }
+            document.getElementById('head1').innerText = `${greeting} ${username}`;
+        }
+        updateGreeting();
+
+        function logout() {
+            localStorage.clear()
+            window.location = "/index.html"
+        }
+
+        username = localStorage.getItem('UserName')
+
+        function updateGreeting() {
+            let now = new Date();
+            let hours = now.getHours();
+            let greeting = "";
+
+            if (hours < 12) {
+                greeting = "Good Morning";
+            } else if (hours < 17) {
+                greeting = "Good Afternoon";
+            } else {
+                greeting = "Good Evening";
+            }
+            document.getElementById('head1').innerText = `${greeting} ${username}`;
+        }
+        updateGreeting();
+
+        function logout() {
+            localStorage.clear()
+            window.location = "/index.html"
+        }
+
+        // totals
+        let totalinc = 0;
+        let totalexp = 0;
+
+        // storage
+        let userData = {
+            incomeArray: [],
+            expenseArray: []
+        };
+
+        // add income
+        function addinc() {
+            let inc = document.getElementById('inc').value;
+            let incamt = parseFloat(document.getElementById('incamt').value);
+
+            if (!inc || !incamt || incamt < 0) {
+                alert('Add correct amount');
+                return;
+            }
+
+            totalinc += incamt;
+            let balance = totalinc - totalexp;
+
+            document.getElementById('totalIncome').innerText = totalinc;
+            document.getElementById('balance').innerText = balance;
+
+            // ✅ store in array
+            userData.incomeArray.push({
+                type: inc,
+                amt: incamt,
+                bal: balance,
+                dt: new Date().toLocaleString()
+            });
+
+            displayIncome();
+
+            document.getElementById('inc').value = '';
+            document.getElementById('incamt').value = '';
+        }
+
+        // add expense
+        function addexp() {
+            let exp = document.getElementById('exp').value;
+            let expamt = parseFloat(document.getElementById('expamt').value);
+
+            if (!exp || !expamt || expamt < 0) {
+                alert('Add correct amount');
+                return;
+            }
+
+            totalexp += expamt;
+            let balance = totalinc - totalexp;
+
+            document.getElementById('totalExpense').innerText = totalexp;
+            document.getElementById('balance').innerText = balance;
+
+            // ✅ store in array
+            userData.expenseArray.push({
+                type: exp,
+                amt: expamt,
+                bal: balance,
+                dt: new Date().toLocaleString()
+            });
+
+            displayExpense();
+
+            document.getElementById('exp').value = '';
+            document.getElementById('expamt').value = '';
+        }
+
+        // display income table
+        function displayIncome() {
+            let incomedetails = document.getElementById('incomedetails');
+            let rows = "";
+
+            for (let i = 0; i < userData.incomeArray.length; i++) {
+                rows += `
+                <tr>
+                    <td>${userData.incomeArray[i].type}</td>
+                    <td style="color: green;">+${userData.incomeArray[i].amt}</td>
+                    <td>${userData.incomeArray[i].bal}</td>
+                    <td>${userData.incomeArray[i].dt}</td>
+                </tr>
+            `;
+            }
+
+            incomedetails.innerHTML = rows;
+        }
+
+        // display expense table
+        function displayExpense() {
+            let expensedetails = document.getElementById('expensedetails');
+            let rows = "";
+
+            for (let i = 0; i < userData.expenseArray.length; i++) {
+                rows += `
+                <tr>
+                    <td>${userData.expenseArray[i].type}</td>
+                    <td style="color: red;">-${userData.expenseArray[i].amt}</td>
+                    <td>${userData.expenseArray[i].bal}</td>
+                    <td>${userData.expenseArray[i].dt}</td>
+                </tr>
+            `;
+            }
+
+            expensedetails.innerHTML = rows;
+        }
+        function clearAll() {
+            totalinc = 0;
+            totalexp = 0;
+
+            userData.incomeArray = [];
+            userData.expenseArray = [];
+            document.getElementById('totalIncome').innerText = 0;
+            document.getElementById('totalExpense').innerText = 0;
+            document.getElementById('balance').innerText = 0;
+
+            document.getElementById('incomedetails').innerHTML = "";
+            document.getElementById('expensedetails').innerHTML = "";
+        }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </script>
+</body>
+
+</html>
